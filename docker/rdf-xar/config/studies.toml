@@ -1,0 +1,8 @@
+#mapping_file_path = "/public/rdf-xar/mapping/studies.ttl"
+mapping_file_path = "/home/claudius/workspace/repositories/git/gitlab.com/claudius.teodorescu/philology/betamasaheft/bm-data-service/modules/deploy-rdf-xar/mapping/studies.ttl"
+#output_file_path = "/public/turtle/studies/"
+output_file_path = "/home/claudius/workspace/repositories/git/gitlab.com/claudius.teodorescu/philology/betamasaheft/bm-data-service/public/turtle/studies/"
+
+[sources]
+#"input.xml" = "/public/expanded-data/studies/**/*.xml"
+"input.xml" = "/home/claudius/workspace/repositories/git/gitlab.com/claudius.teodorescu/philology/betamasaheft/bm-data-service/public/expanded-main/studies/**/*.xml"
