@@ -1,4 +1,44 @@
 # BetMas
+
+## Architecture
+
+The project's architecture consists of the following services, packed as Docker containers, (see https://github.com/BetaMasaheft/BetMas/blob/master/docker-compose.yml):
+* `Nginx` service, configured with https://github.com/BetaMasaheft/BetMas/blob/master/docker/nginx.conf.
+* `Betmas` service, consisting of two layers, published separately:
+  - `betmas-data` ([data.Dockerfile](docker/data.Dockerfile), [build-data.yml](.github/workflows/build-data.yml)), comprising `eXist-db` plus the registry dependencies, all data  repos ([Authority Files](https://github.com/BetaMasaheft/Authority-Files), [Bibliography](https://github.com/BetaMasaheft/bibliography), [Corpora](https://github.com/BetaMasaheft/corpora), [Institutions](https://github.com/BetaMasaheft/Institutions), [Manuscripts](https://github.com/BetaMasaheft/Manuscripts), [Narrative Units](https://github.com/BetaMasaheft/Narrative), [Persons](https://github.com/BetaMasaheft/Persons), [Places](https://github.com/BetaMasaheft/Places), [Studies](https://github.com/BetaMasaheft/Studies), [Traces annotations](https://github.com/BetaMasaheft/traces), [Works](https://github.com/BetaMasaheft/Works)) and the [expanded corpus](https://github.com/BetaMasaheft/expanded).
+  - `betmas-app` ([Dockerfile](docker/app.Dockerfile), [docker-build.yml](.github/workflows/docker-build.yml)), which is the project's website, comprises ???the application xars
+  in this repo (`BetMasService`, `parser`) plus `BetMasWeb`, `BetMasApi`, `DillmannData` and
+  `guidelinesApp`, each fetched from its own repo, layered onto the current
+  `betmas-data:latest`. This is the fast build (minutes) and runs on every push to `master`.
+  Published as `ghcr.io/betamasaheft/betamasaheft:release-expanded`.
+
+## Building the services
+
+All the data collections composing the `betmas-data` service are packed as eXist-db xar packages, autodeployed and indexed at build time. The building of the Docker image for this service is slow (~4h). The automatic rebuilds are scheduled weekly or when there are changes to the `main` branch of the [expanded corpus](https://github.com/BetaMasaheft/expanded) and nobody waits on it interactively, or can be triggered manually from GitHub's web interface.
+
+This service is published at `ghcr.io/betamasaheft/betmas-data`.
+
+### Building the App Image Locally
+
+```bash
+docker build \
+  -f docker/app.Dockerfile \
+  -t ghcr.io/betamasaheft/betamasaheft:local \
+  .
+```
+
+To build against a locally-built data image instead of the published one (e.g. while iterating on
+`docker/data.Dockerfile`), pass `BETMAS_DATA_IMAGE`:
+
+```bash
+docker build \
+  -f docker/app.Dockerfile \
+  --build-arg BETMAS_DATA_IMAGE=betmas-data:local \
+  -t ghcr.io/betamasaheft/betamasaheft:local \
+  .
+```
+
+
 Exist-db application (without data)
 This is at the moment not the master repo of the app. It is a copy for transparency and version tracking purposes, which reproduces what is currently online. Once the new version is ready and online, the code is updated here and the release note going with it explains what has changed. 
 This is the code used by the app displaying the data of the project.
@@ -106,39 +146,6 @@ is used to view images in the catalogue entry view
 this does the small popups on links to perseus, geonames, wikipedia
 
 ## Docker deployments
-
-The image is built in two layers, published separately:
-
-- **`betmas-data`** (`docker/data.Dockerfile`, `.github/workflows/build-data.yml`): eXist plus the
-  registry dependencies, all data repos and the private `expanded` corpus, autodeployed and indexed
-  at build time. This is the slow build (~3h) — it rebuilds on a weekly schedule, on manual dispatch,
-  or when `expanded`'s `main` branch moves, and nobody waits on it interactively. Published as
-  `ghcr.io/betamasaheft/betmas-data`.
-- **App image** (`docker/app.Dockerfile`, `.github/workflows/docker-build.yml`): the application xars
-  in this repo (`BetMasService`, `parser`) plus `BetMasWeb`, `BetMasApi`, `DillmannData` and
-  `guidelinesApp`, each fetched from its own repo, layered onto the current
-  `betmas-data:latest`. This is the fast build (minutes) and runs on every push to `master`.
-  Published as `ghcr.io/betamasaheft/betamasaheft:release-expanded`.
-
-### Building the App Image Locally
-
-```bash
-docker build \
-  -f docker/app.Dockerfile \
-  -t ghcr.io/betamasaheft/betamasaheft:local \
-  .
-```
-
-To build against a locally-built data image instead of the published one (e.g. while iterating on
-`docker/data.Dockerfile`), pass `BETMAS_DATA_IMAGE`:
-
-```bash
-docker build \
-  -f docker/app.Dockerfile \
-  --build-arg BETMAS_DATA_IMAGE=betmas-data:local \
-  -t ghcr.io/betamasaheft/betamasaheft:local \
-  .
-```
 
 #### Pulling and Running the Image
 
