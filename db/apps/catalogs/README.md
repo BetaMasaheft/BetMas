@@ -16,13 +16,17 @@ The committed `expanded-sha.txt` is a dev/default seed. The data image build ove
 `institutions.xml` and `labels.xml` are **not** in this directory and not in
 `catalogs.xar`. `docker/app.Dockerfile` runs `scripts/catalogs/generate_artifacts.xq`
 after the app boot; it writes both into `/db/apps/catalogs/` through BetMasWeb's
-`catalog.xqm` (`catalog:institutions("catalog")`, `catalog:full-title`) and adds
-manifest rows pinned to the image's `expanded-sha.txt`. They are therefore exact
-for their image.
+`catalog.xqm` (`catalog:institutions("catalog")`, `catalog:full-title` →
+`catalog:record-label`) and adds manifest rows pinned to the image's
+`expanded-sha.txt`. They are therefore exact for their image.
+
+Label strings are **structural** (selectors over expanded TEI), not
+`title[@type=full]`. Manuscript labels need the institutions list and/or
+BetMasData institution TEI in the bake image.
 
 `docker-compose.yml` Phase 5 `CATALOG_BACKEND_*` flips assume an app image that has
 run this bake. Do not point compose at an older `release-expanded` without those
-files — serving falls back to live TEI/`full-title` and is much slower.
+files — serving falls back to live TEI/`record-label` and is much slower.
 
 ### Regenerate locally
 
@@ -30,7 +34,7 @@ Package mode is often `rwxr-xr-x`. The generator chmods the catalogs collection
 when run as admin. Prefer the same client the Dockerfile uses:
 
 ```bash
-# against a stack whose BetMasWeb already has catalog:full-title (post-#242)
+# against a stack whose BetMasWeb already has catalog:record-label / full-title alias
 docker exec betmas-betmas-1 java org.exist.start.Main client --no-gui -l \
   -u admin -P '' -F /tmp/generate_artifacts.xq
 ```

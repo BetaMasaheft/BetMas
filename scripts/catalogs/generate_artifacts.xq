@@ -6,6 +6,10 @@ xquery version "3.1";
  : falls back to, so artifact == fallback output. Runs once, as admin, in the
  : embedded eXist started by docker/app.Dockerfile — never on the serving path.
  :
+ : labels.xml uses catalog:full-title (alias of catalog:record-label): structural
+ : selectors over expanded TEI, not title type=full. Manuscript labels need
+ : institutions list / BetMasData institutions in the bake image.
+ :
  : Also installs db/apps/catalogs/collection.xconf into
  : /db/system/config/db/apps/catalogs/ (copied to /tmp by app.Dockerfile) and
  : reindexes /db/apps/catalogs so @corresp range indexes apply without waiting
