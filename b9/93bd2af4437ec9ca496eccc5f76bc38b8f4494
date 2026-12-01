@@ -1,0 +1,22 @@
+scripts/catalogs/generate_artifacts.xq
+  s_6e00cd0a4b2b67::t_5660716670ac51 9-12
+db/apps/catalogs/README.md
+  s_6e00cd0a4b2b67::t_f889cdef045923 37
+  s_6e00cd0a4b2b67::t_ca7b0dfd6b1034 19-25,29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b993bd2af4437ec9ca496eccc5f76bc38b8f4494",
+  "prompts": {},
+  "sessions": {
+    "s_6e00cd0a4b2b67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aaeb4bb-5642-4a88-bc1e-9fdabebc523f",
+        "model": "default"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
