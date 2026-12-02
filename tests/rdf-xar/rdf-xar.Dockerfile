@@ -1,6 +1,6 @@
 FROM registry.gitlab.com/claudius-teodorescu/bm-data-service:latest AS rdf-data-builder
 
-ARG XAR_PACKAGE_NAME=bm-rdf-xar
+ARG XAR_PACKAGE_NAME=bm-rdf.xar
 
 # -- Generate the XAR package for the BM data in RDF format
 WORKDIR /public
@@ -67,7 +67,7 @@ RUN \
     /data-utilities unzip-files-to-single-dir "/public/main.zip" "/public/flat-tei-files" config/ scripts/ test/ authority-files/ corpora/ institutions/ manuscripts/ narratives/ persons/ places/  &&\
     saxonb-xslt -s:"/public/flat-tei-files" -o:"/public/flat-rdf-files" -xsl:"/public/rdf-xar/data2rdf.xsl"  &&\
     for file in /public/flat-rdf-files/*.xml ;  do  mv "$file" "${file%.xml}.rdf" ; done &&\
-    /data-utilities move-files-to-their-dirs /public/flat-rdf-files /public/rdf &&\
+    /data-utilities move-files-to-their-dirs /public/flat-rdf-files /public/rdf
 # end of Remove this when using onceptual-mapper
 
 RUN \
@@ -75,8 +75,6 @@ RUN \
     cp /public/rdf-xar/expath-pkg.xml /public/rdf &&\
     cp /public/rdf-xar/repo.xml /public/rdf &&\
     echo "Create the xar package" &&\
-    cd /public/rdf && zip -rq ../${XAR_PACKAGE_NAME} .
+    cd rdf && zip -rq ../${XAR_PACKAGE_NAME} .
 
-RUN ls -l /public
-
-# sudo docker build --progress=plain -t bm-rdf-data -f ./docker/rdf-data.Dockerfile .
+# sudo docker build --progress=plain -t bm-rdf-data -f ./tests/rdf-xar/rdf-xar.Dockerfile .
