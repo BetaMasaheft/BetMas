@@ -37,23 +37,18 @@ RUN \
     echo "----- Process the files in 'authority-files' folder" &&\
     /data-utilities conceptual-mapper /public/rdf-xar/config/authority-files.toml &&\
     /data-utilities rdf-turtle-to-rdf-xml /public/turtle/authority-files/ /public/rdf/authority-files/ &&\
-
     echo "----- Process the files in 'institutions' folder" &&\
     /data-utilities conceptual-mapper /public/rdf-xar/config/institutions.toml &&\
     /data-utilities rdf-turtle-to-rdf-xml /public/turtle/institutions/ /public/rdf/institutions/ &&\
-    
     echo "----- Process the files in 'manuscripts' folder" &&\
     /data-utilities conceptual-mapper /public/rdf-xar/config/manuscripts.toml &&\
     /data-utilities rdf-turtle-to-rdf-xml /public/turtle/manuscripts/ /public/rdf/manuscripts/ &&\
-    
     echo "----- Process the files in 'narratives' folder" &&\
     /data-utilities conceptual-mapper /public/rdf-xar/config/narratives.toml &&\
     /data-utilities rdf-turtle-to-rdf-xml /public/turtle/narratives/ /public/rdf/narratives/ &&\
-    
     echo "----- Process the files in 'persons' folder" &&\
     /data-utilities conceptual-mapper /public/rdf-xar/config/persons.toml &&\
     /data-utilities rdf-turtle-to-rdf-xml /public/turtle/persons/ /public/rdf/persons/ &&\
-    
     echo "----- Process the files in 'places' folder" &&\
     /data-utilities conceptual-mapper /public/rdf-xar/config/places.toml &&\
     /data-utilities rdf-turtle-to-rdf-xml /public/turtle/places/ /public/rdf/places/
