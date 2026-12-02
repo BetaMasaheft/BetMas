@@ -97,6 +97,42 @@ location /nginx_status {
         deny all;
     }
 
+# BetMasWeb owns these /api/ routes (Roaster in BetMasWeb). Everything else
+# under /api/ goes to BetMasApi. Same split as docker/nginx.conf (#137, #152).
+# /api/lists/canonicaltaxonomy.xml is temporary on BetMasWeb (BetMasWeb#89);
+# apply on the live host after merge — docs alone do not reload prod nginx.
+location = /api/collatex {
+	if ($http_user_agent = "") { return  444 $scheme://www.google.com/; }
+	if ($limit_bots = 1) { return  444 $scheme://www.google.com/;}
+	access_log /var/log/nginx/access.log;
+	proxy_pass http://localhost:8080/exist/apps/BetMasWeb/api/collatex;
+	proxy_cookie_path /exist /;
+}
+
+location = /api/idlookup {
+	if ($http_user_agent = "") { return  444 $scheme://www.google.com/; }
+	if ($limit_bots = 1) { return  444 $scheme://www.google.com/;}
+	access_log /var/log/nginx/access.log;
+	proxy_pass http://localhost:8080/exist/apps/BetMasWeb/api/idlookup;
+	proxy_cookie_path /exist /;
+}
+
+location = /api/lists/canonicaltaxonomy.xml {
+	if ($http_user_agent = "") { return  444 $scheme://www.google.com/; }
+	if ($limit_bots = 1) { return  444 $scheme://www.google.com/;}
+	access_log /var/log/nginx/access.log;
+	proxy_pass http://localhost:8080/exist/apps/BetMasWeb/api/lists/canonicaltaxonomy.xml;
+	proxy_cookie_path /exist /;
+}
+
+location /api/ {
+	if ($http_user_agent = "") { return  444 $scheme://www.google.com/; }
+	if ($limit_bots = 1) { return  444 $scheme://www.google.com/;}
+	access_log /var/log/nginx/access.log;
+	proxy_pass http://localhost:8080/exist/apps/BetMasApi/api/;
+	proxy_cookie_path /exist /;
+}
+
 location / {
 	#blocks blank user_agents
         if ($http_user_agent = "") { return  444 $scheme://www.google.com/; }
@@ -149,12 +185,16 @@ location /rdf/ {
             proxy_pass http://localhost:8080/exist/rest/rdf/;
             proxy_cache my_cache;
         }
+# Dillmann lexicon app (gez-en). Must stay ahead of location / so paths are
+# not absorbed by BetMasWeb — Web's controller still has a RestXQ forward for
+# any path containing "Dillmann" (pre-Roaster leftover).
 location /Dillmann/ {
 	#blocks blank user_agents
         if ($http_user_agent = "") { return  444 $scheme://www.google.com/; }
         if ($limit_bots = 1) { return  444 $scheme://www.google.com/;}
            access_log /var/log/nginx/access.log;
            proxy_pass http://localhost:8080/exist/apps/gez-en/;
+           proxy_cookie_path /exist/apps/gez-en /;
        }
 
         if ($limit_bots) {
@@ -181,12 +221,15 @@ location /AethiopicaCatalogue/ {
            access_log /var/log/nginx/access.log;
            proxy_pass http://localhost:8080/exist/apps/AethiopicaCatalogue/modules/upload.xql;
        }
+# guidelinesApp mount is lowercase "guidelines"; public URL stays /Guidelines/
+# (BetMas#140 / betmas-e2e#67). Same cookie-path rewrite as docker/nginx.conf.
 location /Guidelines/ {
        #blocks blank user_agents
         if ($http_user_agent = "") { return  444 $scheme://www.google.com/; }
         if ($limit_bots = 1) { return  444 $scheme://www.google.com/;}
            access_log /var/log/nginx/access.log;
            proxy_pass http://localhost:8080/exist/apps/guidelines/;
+           proxy_cookie_path /exist/apps/guidelines /;
 	}
 
 location /alpheiosannotations/ {
