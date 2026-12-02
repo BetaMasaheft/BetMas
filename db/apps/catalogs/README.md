@@ -36,7 +36,6 @@ docker build -f docker/app.Dockerfile \
 ```
 
 Default `GENERATE_FILE=generate_artifacts.xq` keeps today’s in-app bake.
-See `docs/catalogs-bake-decouple-exp.md`.
 
 Label strings are **structural** (selectors over expanded TEI), not
 `title[@type=full]`. Manuscript labels need the institutions list and/or

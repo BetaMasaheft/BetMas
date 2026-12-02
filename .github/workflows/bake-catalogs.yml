@@ -1,8 +1,7 @@
 name: Bake Catalogs (experimental)
 
 # Experimental: publish betmas-catalogs (data + Web + labels/institutions bake)
-# without rebuilding release-expanded. Manual only on this branch until proven.
-# See docs/catalogs-bake-decouple-exp.md
+# without rebuilding release-expanded. Manual only until proven.
 
 on:
   workflow_dispatch:

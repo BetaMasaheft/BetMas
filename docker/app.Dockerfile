@@ -11,7 +11,7 @@
 # Local build (base from ghcr, or --build-arg BETMAS_DATA_IMAGE=betmas-data:local):
 #   docker build -f docker/app.Dockerfile -t betamasaheft:local .
 #
-# Experimental catalogs reuse (see docker/catalogs-bake.Dockerfile):
+# Experimental catalogs reuse (docker/catalogs-bake.Dockerfile → betmas-catalogs):
 #   docker build -f docker/app.Dockerfile -t betamasaheft:from-catalogs \
 #     --build-arg BETMAS_DATA_IMAGE=ghcr.io/betamasaheft/betmas-catalogs:exp \
 #     --build-arg GENERATE_FILE=skip-generate-if-present.xq \
