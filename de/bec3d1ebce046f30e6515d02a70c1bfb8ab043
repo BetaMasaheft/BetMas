@@ -1,0 +1,19 @@
+docker/conf.xml
+  s_3eda78ae1c324e::t_278d49faf9bc14 561
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "debec3d1ebce046f30e6515d02a70c1bfb8ab043",
+  "prompts": {},
+  "sessions": {
+    "s_3eda78ae1c324e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "s_3eda78ae1c324e",
+        "model": "unknown"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
