@@ -1,0 +1,26 @@
+.github/workflows/bake-catalogs.yml
+  s_6e00cd0a4b2b67::t_7431bf15004ee7 4
+docker/app.Dockerfile
+  s_6e00cd0a4b2b67::t_109c3de7869f11 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3c7ec3231cf5185fa696eeeeca71411aa4465000",
+  "prompts": {},
+  "humans": {
+    "h_ff0005bef58c9d": {
+      "author": "duncdrum <d.paterson@me.com>"
+    }
+  },
+  "sessions": {
+    "s_6e00cd0a4b2b67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aaeb4bb-5642-4a88-bc1e-9fdabebc523f",
+        "model": "default"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
