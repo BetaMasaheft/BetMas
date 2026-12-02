@@ -1,0 +1,27 @@
+test/nginx-config.bats
+  s_6e00cd0a4b2b67::t_ffd33a5147db9f 50-80
+docs/nginx-config
+  s_6e00cd0a4b2b67::t_30c2359fbbb62b 207-208
+  s_6e00cd0a4b2b67::t_ac2221a97fdaa6 133
+  s_6e00cd0a4b2b67::t_b94acbb8ccbd84 189
+docker/nginx.conf
+  s_6e00cd0a4b2b67::t_052ad87ac2edff 524-525,528-530
+local.nginx.conf
+  s_6e00cd0a4b2b67::t_dbbfac07c445ac 39-71,75,83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "379fe90588ca6303ccbd688edc91c64264c3537b",
+  "prompts": {},
+  "sessions": {
+    "s_6e00cd0a4b2b67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aaeb4bb-5642-4a88-bc1e-9fdabebc523f",
+        "model": "default"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
