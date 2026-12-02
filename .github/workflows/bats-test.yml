@@ -13,11 +13,41 @@ name: Bats Tests
 # (EthioStudies / batchExpand) are checked first, then restore-users-from-volume
 # (accounts survive redeploy via users volume).
 
+# Only when the full app image / init / catalogs bake path can change.
+# Nginx/docs-only PRs use .github/workflows/nginx-config.yml (cheap bats).
+# Skipping here avoids a 45m docker --build + generate_artifacts.xq stall
+# gatekeeping unrelated routing/docs changes (see BetMas#284).
 on:
   push:
     branches: [master, main]
+    paths:
+      - "docker/app.Dockerfile"
+      - "docker/data.Dockerfile"
+      - "docker/conf.xml"
+      - "docker-compose.yml"
+      - "docker-compose.dev.yml"
+      - "db/apps/**"
+      - "scripts/catalogs/**"
+      - "test/app-image-expand.bats"
+      - "test/restore-users-from-volume.bats"
+      - "test/seed-users.bats"
+      - "package.json"
+      - ".github/workflows/bats-test.yml"
   pull_request:
     branches: [master, main]
+    paths:
+      - "docker/app.Dockerfile"
+      - "docker/data.Dockerfile"
+      - "docker/conf.xml"
+      - "docker-compose.yml"
+      - "docker-compose.dev.yml"
+      - "db/apps/**"
+      - "scripts/catalogs/**"
+      - "test/app-image-expand.bats"
+      - "test/restore-users-from-volume.bats"
+      - "test/seed-users.bats"
+      - "package.json"
+      - ".github/workflows/bats-test.yml"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref_name }}

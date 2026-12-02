@@ -47,3 +47,34 @@ IMAGE=nginx:1.27-alpine
 	grep -E '8082:8080' "$ROOT/docker-compose.dev.yml"
 	grep -E 'mem_limit:' "$ROOT/docker-compose.yml"
 }
+
+@test "docker/nginx.conf splits /api/ between BetMasWeb and BetMasApi" {
+	# Exact-match Web routes must not fall through to the Api catch-all.
+	run grep -F 'location = /api/collatex' "$CONF"
+	[ "$status" -eq 0 ]
+	run grep -F 'location = /api/idlookup' "$CONF"
+	[ "$status" -eq 0 ]
+	run grep -F 'location = /api/lists/canonicaltaxonomy.xml' "$CONF"
+	[ "$status" -eq 0 ]
+	run grep -F 'proxy_pass http://betmas:8080/exist/apps/BetMasApi/api/' "$CONF"
+	[ "$status" -eq 0 ]
+	# Dead openapi package must stay out of compose.
+	if grep -E 'location /openapi/' "$CONF"; then
+		return 1
+	fi
+}
+
+@test "docker/nginx.conf routes Dillmann and Guidelines to their apps" {
+	run grep -F 'location /Dillmann/' "$CONF"
+	[ "$status" -eq 0 ]
+	run grep -F 'proxy_pass http://betmas:8080/exist/apps/gez-en/' "$CONF"
+	[ "$status" -eq 0 ]
+	run grep -F 'location /Guidelines/' "$CONF"
+	[ "$status" -eq 0 ]
+	run grep -F 'proxy_pass http://betmas:8080/exist/apps/guidelines/' "$CONF"
+	[ "$status" -eq 0 ]
+	run grep -F 'proxy_cookie_path /exist/apps/gez-en /' "$CONF"
+	[ "$status" -eq 0 ]
+	run grep -F 'proxy_cookie_path /exist/apps/guidelines /' "$CONF"
+	[ "$status" -eq 0 ]
+}
