@@ -130,7 +130,7 @@ location /api/ {
 	if ($limit_bots = 1) { return  444 $scheme://www.google.com/;}
 	access_log /var/log/nginx/access.log;
 	proxy_pass http://localhost:8080/exist/apps/BetMasApi/api/;
-	proxy_cookie_path /exist /;
+	proxy_cookie_path /exist/apps/BetMasApi /;
 }
 
 location / {
@@ -186,8 +186,7 @@ location /rdf/ {
             proxy_cache my_cache;
         }
 # Dillmann lexicon app (gez-en). Must stay ahead of location / so paths are
-# not absorbed by BetMasWeb — Web's controller still has a RestXQ forward for
-# any path containing "Dillmann" (pre-Roaster leftover).
+# not absorbed by BetMasWeb.
 location /Dillmann/ {
 	#blocks blank user_agents
         if ($http_user_agent = "") { return  444 $scheme://www.google.com/; }
@@ -205,14 +204,8 @@ location /Dillmann/ {
         return 444;
         }
 
-location /openapi/ {
-	#blocks blank user_agents
-        if ($http_user_agent = "") { return  444 $scheme://www.google.com/; }
-        if ($limit_bots = 1) { return  444 $scheme://www.google.com/;}
-           access_log /var/log/nginx/access.log;
-           proxy_pass http://localhost:8080/exist/apps/openapi/;
-       }
-
+# /openapi/ removed: /db/apps/openapi is not installed on prod (404).
+# Re-add when the package is deployed; keep out of docker/nginx.conf until then.
 
 location /AethiopicaCatalogue/ {
         #blocks blank user_agents
