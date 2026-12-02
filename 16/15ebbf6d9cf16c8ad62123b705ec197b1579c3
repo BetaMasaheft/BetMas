@@ -1,0 +1,19 @@
+.github/workflows/bats-test.yml
+  s_6e00cd0a4b2b67::t_03478bf0aee34f 16-19,23-35,38-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1615ebbf6d9cf16c8ad62123b705ec197b1579c3",
+  "prompts": {},
+  "sessions": {
+    "s_6e00cd0a4b2b67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aaeb4bb-5642-4a88-bc1e-9fdabebc523f",
+        "model": "default"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
