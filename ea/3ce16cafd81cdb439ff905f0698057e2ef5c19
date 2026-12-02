@@ -1,0 +1,21 @@
+docs/nginx-config
+  s_6e00cd0a4b2b67::t_d036c203128dcd 188-190,197
+  s_6e00cd0a4b2b67::t_dca3c276e8ba6d 100-135
+  s_6e00cd0a4b2b67::t_ba67cd032c2ead 224-225,232
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ea3ce16cafd81cdb439ff905f0698057e2ef5c19",
+  "prompts": {},
+  "sessions": {
+    "s_6e00cd0a4b2b67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aaeb4bb-5642-4a88-bc1e-9fdabebc523f",
+        "model": "default"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
