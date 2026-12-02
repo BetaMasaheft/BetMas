@@ -10,9 +10,17 @@
 #
 # Local build (base from ghcr, or --build-arg BETMAS_DATA_IMAGE=betmas-data:local):
 #   docker build -f docker/app.Dockerfile -t betamasaheft:local .
+#
+# Experimental catalogs reuse (see docker/catalogs-bake.Dockerfile):
+#   docker build -f docker/app.Dockerfile -t betamasaheft:from-catalogs \
+#     --build-arg BETMAS_DATA_IMAGE=ghcr.io/betamasaheft/betmas-catalogs:exp \
+#     --build-arg GENERATE_FILE=skip-generate-if-present.xq \
+#     .
 
 ARG BETMAS_DATA_IMAGE=ghcr.io/betamasaheft/betmas-data:latest
 ARG BUILDER_IMAGE=ghcr.io/eeditiones/builder:latest
+# generate_artifacts.xq (default) or skip-generate-if-present.xq when base already baked
+ARG GENERATE_FILE=generate_artifacts.xq
 
 # Canonical in their own repos (never mirrored into db/apps/), so fetched
 # like a data.Dockerfile data package, not COPY'd from here.
@@ -93,6 +101,7 @@ ARG BETMASWEB_REF
 ARG DILLMANN_REF
 ARG GUIDELINESAPP_REF
 ARG APP_COMMIT=unpinned
+ARG GENERATE_FILE
 LABEL org.opencontainers.image.source="https://github.com/BetaMasaheft/BetMas" \
       org.opencontainers.image.description="BetaMasaheft app image: BetMasWeb + BetMasService + BetMasApi + parser + Dillmann + Guidelines on the betmas-data base" \
       eu.betamasaheft.ref.betmas=${APP_COMMIT} \
@@ -102,7 +111,9 @@ LABEL org.opencontainers.image.source="https://github.com/BetaMasaheft/BetMas" \
       eu.betamasaheft.ref.guidelinesapp=${GUIDELINESAPP_REF}
 
 COPY --from=build /tmp/apps/*.xar /exist/autodeploy/
-COPY scripts/catalogs/generate_artifacts.xq /tmp/generate_artifacts.xq
+# Default: full generate_artifacts.xq. Experimental reuse: skip-generate-if-present.xq
+# when BETMAS_DATA_IMAGE is already a catalogs-bake image.
+COPY scripts/catalogs/${GENERATE_FILE} /tmp/generate_artifacts.xq
 # Installed into /db/system/config by generate_artifacts.xq (app path); also in catalogs.xar on data builds.
 COPY db/apps/catalogs/collection.xconf /tmp/catalogs-collection.xconf
 
@@ -110,12 +121,10 @@ COPY db/apps/catalogs/collection.xconf /tmp/catalogs-collection.xconf
 # registered, so this is minutes, not the data build
 RUN [ "java", "org.exist.start.Main", "client", "--no-gui", "-l", "-u", "admin", "-P", "", "-x", "'HelloWorld!!'" ]
 
-# Phase 5 perf artifacts (institutions.xml, labels.xml) generated from the
-# live expanded data through BetMasWeb's catalog.xqm, stamped with this
-# image's expanded-sha.txt; installs catalogs collection.xconf + reindex.
-# Must run after the app boot (catalog.xqm exists) and before stage-2 is
-# copied (BetMasInitInstance needs runtime env).
-# Base image has no /bin/sh — exec form only; gen:EMPTY / client non-zero exit fails the build.
+# Phase 5 perf artifacts (institutions.xml, labels.xml) — full bake, or skip stub
+# when the base image already contains them (catalogs-bake). Must run after app
+# boot (catalog.xqm exists) and before stage-2. Base image has no /bin/sh —
+# exec form only; gen:EMPTY / client non-zero exit fails the build.
 RUN [ "java", "org.exist.start.Main", "client", "--no-gui", "-l", "-u", "admin", "-P", "", "-F", "/tmp/generate_artifacts.xq" ]
 
 # stage-2: copied AFTER the boot so it autodeploys at FIRST CONTAINER START,

@@ -1,0 +1,92 @@
+name: Bake Catalogs (experimental)
+
+# Experimental: publish betmas-catalogs (data + Web + labels/institutions bake)
+# without rebuilding release-expanded. Manual only on this branch until proven.
+# See docs/catalogs-bake-decouple-exp.md
+
+on:
+  workflow_dispatch:
+    inputs:
+      betmasweb_ref:
+        description: BetMasWeb git ref for catalog:record-label during bake
+        required: false
+        default: main
+      betmas_data_image:
+        description: Data base image to bake on
+        required: false
+        default: ghcr.io/betamasaheft/betmas-data:latest
+
+concurrency:
+  group: bake-catalogs-${{ github.ref_name }}
+  # Long bake — do not cancel when re-dispatched; queue instead
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: betamasaheft/betmas-catalogs
+
+jobs:
+  bake:
+    name: Bake and push betmas-catalogs
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Maximize build space
+        uses: easimon/maximize-build-space@master
+        with:
+          build-mount-path: /var/lib/docker/
+          remove-dotnet: "true"
+          remove-android: "true"
+          remove-haskell: "true"
+          remove-codeql: "true"
+          remove-docker-images: "true"
+          root-reserve-mb: 4096
+          temp-reserve-mb: 1024
+
+      - name: Restart docker
+        run: sudo service docker restart
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Set image tags
+        id: meta
+        run: |
+          SHA="${{ github.sha }}"
+          TAGS="${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:exp"
+          TAGS="$TAGS,${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:exp-${SHA:0:9}"
+          TAGS="$TAGS,${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:exp-$(date -u +%Y%m%d)"
+          echo "tags=$TAGS" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: betmas-bot
+          password: ${{ secrets.BOT_CONTAINER_PAT }}
+
+      - name: Build and push catalogs bake image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/catalogs-bake.Dockerfile
+          # Start single-arch for experiment; dual-arch once timing is known
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          build-args: |
+            BETMAS_DATA_IMAGE=${{ inputs.betmas_data_image }}
+            BETMASWEB_REF=${{ inputs.betmasweb_ref }}
+            APP_COMMIT=${{ steps.meta.outputs.sha }}
+          cache-from: type=gha,scope=catalogs-bake
+          cache-to: type=gha,mode=max,scope=catalogs-bake,ignore-error=true

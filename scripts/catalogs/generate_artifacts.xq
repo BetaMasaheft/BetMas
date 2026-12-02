@@ -1,10 +1,11 @@
 xquery version "3.1";
 
 (:~
- : App-image build step. Generates the Phase 5 perf artifacts from the live
- : expanded data through the same catalog.xqm functions the serving path
- : falls back to, so artifact == fallback output. Runs once, as admin, in the
- : embedded eXist started by docker/app.Dockerfile — never on the serving path.
+ : Generates Phase 5 perf artifacts from live expanded data through the same
+ : catalog.xqm functions the serving path falls back to, so artifact == fallback
+ : output. Runs once, as admin, in embedded eXist — never on the serving path.
+ : Callers: docker/app.Dockerfile (default) and experimental
+ : docker/catalogs-bake.Dockerfile (betmas-catalogs image).
  :
  : labels.xml uses catalog:full-title (alias of catalog:record-label): structural
  : selectors over expanded TEI, not title type=full. Manuscript labels need

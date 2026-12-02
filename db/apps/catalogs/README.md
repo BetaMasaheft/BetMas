@@ -14,11 +14,29 @@ The committed `expanded-sha.txt` is a dev/default seed. The data image build ove
 ## App-image generated artifacts
 
 `institutions.xml` and `labels.xml` are **not** in this directory and not in
-`catalogs.xar`. `docker/app.Dockerfile` runs `scripts/catalogs/generate_artifacts.xq`
-after the app boot; it writes both into `/db/apps/catalogs/` through BetMasWeb's
-`catalog.xqm` (`catalog:institutions("catalog")`, `catalog:full-title` →
-`catalog:record-label`) and adds manifest rows pinned to the image's
-`expanded-sha.txt`. They are therefore exact for their image.
+`catalogs.xar`. By default `docker/app.Dockerfile` runs
+`scripts/catalogs/generate_artifacts.xq` after the app boot; it writes both into
+`/db/apps/catalogs/` through BetMasWeb's `catalog.xqm`
+(`catalog:institutions("catalog")`, `catalog:full-title` → `catalog:record-label`)
+and adds manifest rows pinned to the image's `expanded-sha.txt`. They are
+therefore exact for their image.
+
+### Experimental: decoupled catalogs bake
+
+Branch `exp/catalogs-bake-decouple` adds `docker/catalogs-bake.Dockerfile` and
+workflow **Bake Catalogs (experimental)** (`bake-catalogs.yml`, dispatch only).
+That publishes `ghcr.io/betamasaheft/betmas-catalogs:exp*` = data image + Web +
+full labels bake. An app build can reuse it:
+
+```bash
+docker build -f docker/app.Dockerfile \
+  --build-arg BETMAS_DATA_IMAGE=ghcr.io/betamasaheft/betmas-catalogs:exp \
+  --build-arg GENERATE_FILE=skip-generate-if-present.xq \
+  -t betamasaheft:from-catalogs .
+```
+
+Default `GENERATE_FILE=generate_artifacts.xq` keeps today’s in-app bake.
+See `docs/catalogs-bake-decouple-exp.md`.
 
 Label strings are **structural** (selectors over expanded TEI), not
 `title[@type=full]`. Manuscript labels need the institutions list and/or
