@@ -33,7 +33,7 @@ jobs:
     # Building the app image locally (rather than pulling the published one)
     # adds real time on top of the ~11GB base layer pull - was fine at 30
     # under pull-only, wider margin now that a build is on the critical path.
-    timeout-minutes: 55
+    timeout-minutes: 65
     # Core compose keeps nginx as the only public port; bats/xst talk to
     # Jetty on host :8082 via the dev overlay (docker-compose.dev.yml).
     env:
