@@ -1,0 +1,35 @@
+.github/workflows/bats-test.yml
+  s_6e00cd0a4b2b67::t_eaf69614e5d9ad 27,43
+docker/hardening/HardenWebXml.java
+  s_6e00cd0a4b2b67::t_f7470dafc64a40 1-60
+docker-compose.yml
+  s_6e00cd0a4b2b67::t_f7a7b936238c4b 50-52,57-58,73-74,82-83,88-89,94-95,102-110
+docker/hardening/HealthCheck.java
+  s_6e00cd0a4b2b67::t_490753bb692db2 1-42
+docker/app.Dockerfile
+  s_6e00cd0a4b2b67::t_598e4ff1edc11f 26-27,38-39,41-44
+  s_6e00cd0a4b2b67::t_7636b6fab50715 133-142
+test/app-image-expand.bats
+  s_6e00cd0a4b2b67::t_319cd8f96b95e3 11-13,16-17
+  s_6e00cd0a4b2b67::t_525b3c71ffc6e0 49-73
+docker-compose.dev.yml
+  s_6e00cd0a4b2b67::t_84722d16a32920 1,9
+test/nginx-config.bats
+  s_6e00cd0a4b2b67::t_810693ba1d6fb2 43,47-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f2c9b108935e5c59fb3501f65ff85ae455f5c142",
+  "prompts": {},
+  "sessions": {
+    "s_6e00cd0a4b2b67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aaeb4bb-5642-4a88-bc1e-9fdabebc523f",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
