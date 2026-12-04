@@ -23,6 +23,8 @@ ARG DILLMANN_REF=master
 # dep — aligns with tuttle.xml and with betmas-data after 3b2ec76.
 ARG GUIDELINESAPP_REF=feat-expath
 
+FROM ${BETMAS_DATA_IMAGE} AS base-config
+
 FROM ${BUILDER_IMAGE} AS build
 
 ARG BETMASAPI_REF
@@ -33,8 +35,13 @@ ARG GUIDELINESAPP_REF
 COPY db/apps/BetMasService /tmp/BetMasService
 COPY db/apps/parser /tmp/parser
 COPY db/apps/BetMasInitInstance /tmp/BetMasInitInstance
+COPY docker/hardening /tmp/hardening
+COPY --from=base-config /exist/etc/webapp/WEB-INF/web.xml /tmp/web.xml
 
-RUN mkdir /tmp/apps /tmp/stage-2
+RUN mkdir /tmp/apps /tmp/stage-2 /tmp/health && \
+    javac --release 11 -d /tmp/health /tmp/hardening/HealthCheck.java && \
+    javac --release 11 -d /tmp/hardening /tmp/hardening/HardenWebXml.java && \
+    java -cp /tmp/hardening HardenWebXml /tmp/web.xml /tmp/hardened-web.xml
 
 # Numbered for autodeploy's lexicographic install order. BetMasApi (12-)
 # must follow BetMasWeb (11-): its expath-pkg declares betmasweb >= 0.1 and
@@ -126,5 +133,15 @@ RUN [ "java", "org.exist.start.Main", "client", "--no-gui", "-l", "-u", "admin",
 # where docker-run env exists — BetMasInitInstance reads APP_URL there.
 # Run with: -e APP_URL=http://localhost:8080/exist/apps/BetMasWeb
 COPY --from=build /tmp/stage-2/*.xar /exist/autodeploy/
+
+# Hardened web.xml (xquery/xupdate submission disabled; XML-RPC useDefaultUser=false)
+# plus a lightweight container-local HTTP healthcheck that replaces upstream's
+# guest XML-RPC client check (which fails with useDefaultUser=false and inherits
+# JAVA_TOOL_OPTIONS's 75% MaxRAMPercentage on every 30s probe).
+COPY --from=build /tmp/hardened-web.xml /exist/etc/webapp/WEB-INF/web.xml
+COPY --from=build /tmp/health/HealthCheck.class /exist/health/HealthCheck.class
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD [ "java", "-Xms4m", "-Xmx16m", "-XX:+UseSerialGC", "-XX:-UseStringDeduplication", "-XX:TieredStopAtLevel=1", "-XX:ActiveProcessorCount=1", "-cp", "/exist/health", "HealthCheck", "http://127.0.0.1:8080/exist/status?c=instances" ]
 
 # 8080 exposed by the base image

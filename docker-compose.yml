@@ -47,10 +47,15 @@ services:
       CATALOG_BACKEND_VIEW_ITEM: catalog
     volumes:
       - betmas-users-data:/betmas-users-data
+    networks:
+      - betmas
+
   betmas-id-manager:
     image: ghcr.io/betamasaheft/betmas-id-manager:latest
     volumes:
       - betmas-id-manager-data:/data
+    networks:
+      - betmas
 
   nginx:
     image: nginx:1.27-alpine
@@ -65,6 +70,8 @@ services:
       - ./cache:/var/cache/nginx/
     depends_on:
       - betmas
+    networks:
+      - betmas
 
   # `docker compose --profile full up`. No host ports - reached via
   # nginx or directly by server-side app code on the compose network.
@@ -72,20 +79,35 @@ services:
     profiles: [full]
     image: stain/jena-fuseki:latest
     command: ["/jena-fuseki/fuseki-server", "--mem", "/betamasaheft"]
+    networks:
+      - betmas
 
   collatex:
     profiles: [full]
     image: ghcr.io/betamasaheft/collatex-service:main
+    networks:
+      - betmas
 
   qlever: # real SPARQL backend, side by side with dummy fuseki (decision #7)
     profiles: [full]
     image: ghcr.io/betamasaheft/sparql-service:main
+    networks:
+      - betmas
 
   iipsrv: # fixture pyramidal TIFFs baked in, not real scans (#122)
     profiles: [full]
     image: ghcr.io/betamasaheft/iipsrv-fixtures:main
     environment:
       IIIF_VERSION: 2
+    networks:
+      - betmas
+
+networks:
+  # Explicit named bridge network (not internal: true, so betmas keeps outbound
+  # HTTPS access for GitHub/Wikidata/Zotero/IIIF). Only nginx publishes a host
+  # port; eXist Jetty stays unreachable from outside this network.
+  betmas:
+    driver: bridge
 
 volumes:
   betmas-id-manager-data:

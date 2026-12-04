@@ -40,11 +40,12 @@ IMAGE=nginx:1.27-alpine
 
 @test "core compose does not publish eXist on the host" {
 	ROOT="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
-	# :8082 belongs only in docker-compose.dev.yml
+	# :8082 belongs only in docker-compose.dev.yml and must bind loopback only
 	if grep -E '8082:8080' "$ROOT/docker-compose.yml"; then
 		return 1
 	fi
-	grep -E '8082:8080' "$ROOT/docker-compose.dev.yml"
+	grep -E '127\.0\.0\.1:8082:8080' "$ROOT/docker-compose.dev.yml"
+	grep -E '^networks:' "$ROOT/docker-compose.yml"
 	grep -E 'mem_limit:' "$ROOT/docker-compose.yml"
 }
 
