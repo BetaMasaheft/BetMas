@@ -16,9 +16,14 @@ xquery version "3.1";
  : for a data-image catalogs.xar rebuild.
  :)
 
+declare namespace exist = "http://exist.sourceforge.net/NS/exist";
 declare namespace t = "http://www.tei-c.org/ns/1.0";
 
 import module namespace catalog = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/catalog" at "xmldb:exist:///db/apps/BetMasWeb/modules/catalog.xqm";
+
+(: Override global watchdog query-timeout (BetMas#271) for full-corpus artifact generation.
+   Must be positive ms: eXist's XQueryWatchDog.setTimeoutFromOption treats <= 0 as immediate expiry. :)
+declare option exist:timeout "1800000";
 
 declare variable $local:catalogs := "/db/apps/catalogs";
 declare variable $local:xconf-src := "/tmp/catalogs-collection.xconf";

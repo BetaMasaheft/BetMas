@@ -8,6 +8,13 @@
       - db-connection/@cacheSize raised to 1024M
       - db-connection/pool/@max raised to 200
       - db-connection/query-pool/@timeout set to 120000 (120s)
+      - db-connection/watchdog/@query-timeout set to 125000 (125s, 5s above
+        nginx's 120s max public proxy_read_timeout so proxy_cache_use_stale
+        timeout fires before eXist returns HTTP 400, while abandoned queries
+        are still reaped; long-running batch scripts opt in via positive
+        `declare option exist:timeout` — BetMas#271). Also copied by
+        docker/app.Dockerfile so app-image rebuilds pick up conf.xml changes
+        without waiting for a betmas-data rebuild.
       - lock-manager/lock-table/@disabled set to true (per eXist's own
         production-good-practice guidance)
       - disabled unused builtin-modules (confirmed against BetMasWeb, Dillmann
@@ -411,7 +418,11 @@
                 milliseconds) that the query can take before it is killed..
 
         -->
-        <watchdog output-size-limit="5000000" query-timeout="-1"/>
+        <!-- BetMas#271: 125s = 5s above nginx's 120s max public proxy_read_timeout
+             so proxy_cache_use_stale serves stale cache on stalls while abandoned
+             queries are reaped shortly after. Batch scripts opt in with positive
+             `declare option exist:timeout "<ms>";` (never "-1"). -->
+        <watchdog output-size-limit="5000000" query-timeout="125000"/>
 
     </db-connection>
 

@@ -102,6 +102,10 @@ LABEL org.opencontainers.image.source="https://github.com/BetaMasaheft/BetMas" \
       eu.betamasaheft.ref.guidelinesapp=${GUIDELINESAPP_REF}
 
 COPY --from=build /tmp/apps/*.xar /exist/autodeploy/
+# Refresh conf.xml in the app layer too (data.Dockerfile also copies it) so
+# watchdog/runtime tuning lands on app-image builds without a data rebuild and
+# generate_artifacts.xq runs under the active watchdog config (BetMas#271).
+COPY docker/conf.xml /exist/etc/conf.xml
 COPY scripts/catalogs/generate_artifacts.xq /tmp/generate_artifacts.xq
 # Installed into /db/system/config by generate_artifacts.xq (app path); also in catalogs.xar on data builds.
 COPY db/apps/catalogs/collection.xconf /tmp/catalogs-collection.xconf

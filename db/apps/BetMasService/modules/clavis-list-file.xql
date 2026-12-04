@@ -1,5 +1,8 @@
 xquery version "3.1";
+declare namespace exist = "http://exist.sourceforge.net/NS/exist";
 declare namespace t = "http://www.tei-c.org/ns/1.0"; declare namespace xmldb="http://exist-db.org/xquery/xmldb";
+(: Override global watchdog query-timeout (BetMas#271); positive ms only. :)
+declare option exist:timeout "600000";
 
 declare variable $ThisFileContent:=
 let $col := '/db/apps/BetMasData/works/1-1000'
