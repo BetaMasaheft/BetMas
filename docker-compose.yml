@@ -61,11 +61,22 @@ services:
     image: nginx:1.27-alpine
     ports:
       - "${NGINX_PORT:-8080}:80"
+    environment:
+      # Optional comma/space-separated IP/CIDR allowlist for /exist/
+      # (Dashboard, eXide, Monex, Oxygen). Leave unset on prod/staging where
+      # Traefik's ipAllowList middleware already restricts /exist/*; unset
+      # defaults to allow all for local dev and Traefik-fronted deploys.
+      EXIST_ALLOW_CIDRS: ${EXIST_ALLOW_CIDRS:-}
+      # Optional trusted upstream proxy CIDRs for X-Forwarded-For real-IP
+      # resolution. Only needed if enabling EXIST_ALLOW_CIDRS behind a reverse
+      # proxy (otherwise nginx sees only the proxy IP and denies everyone).
+      EXIST_REAL_IP_FROM: ${EXIST_REAL_IP_FROM:-}
     volumes:
       # Full main config since #231's wrapper (worker_processes / events / http),
       # not a conf.d fragment. Mounting at conf.d/default.conf makes nginx
       # refuse to start: 'worker_processes' directive is not allowed here.
       - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/nginx-entrypoint/15-exist-allowlist.sh:/docker-entrypoint.d/15-exist-allowlist.sh:ro
       - ./docker/html:/etc/nginx/html
       - ./cache:/var/cache/nginx/
     depends_on:
