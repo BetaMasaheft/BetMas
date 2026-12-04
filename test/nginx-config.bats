@@ -40,11 +40,12 @@ IMAGE=nginx:1.27-alpine
 
 @test "core compose does not publish eXist on the host" {
 	ROOT="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
-	# :8082 belongs only in docker-compose.dev.yml
+	# :8082 belongs only in docker-compose.dev.yml and must bind loopback only
 	if grep -E '8082:8080' "$ROOT/docker-compose.yml"; then
 		return 1
 	fi
-	grep -E '8082:8080' "$ROOT/docker-compose.dev.yml"
+	grep -E '127\.0\.0\.1:8082:8080' "$ROOT/docker-compose.dev.yml"
+	grep -E '^networks:' "$ROOT/docker-compose.yml"
 	grep -E 'mem_limit:' "$ROOT/docker-compose.yml"
 }
 
@@ -77,4 +78,109 @@ IMAGE=nginx:1.27-alpine
 	[ "$status" -eq 0 ]
 	run grep -F 'proxy_cookie_path /exist/apps/guidelines /' "$CONF"
 	[ "$status" -eq 0 ]
+}
+
+@test "docker/nginx.conf hardens /exist/ backend (blocks REST, gates status on token, disables cache)" {
+	run grep -F 'location ~* ^/exist/(rest|servlet)(/|$)' "$CONF"
+	[ "$status" -eq 0 ]
+	run grep -F 'block_tokenless_status' "$CONF"
+	[ "$status" -eq 0 ]
+	# Extract the `location /exist/ { ... }` block and ensure caching is off.
+	block=$(awk '/^[[:space:]]*location \/exist\/ \{/{f=1} f{print} f && /^[[:space:]]*\}/{exit}' "$CONF")
+	grep -qF 'proxy_cache off;' <<<"$block"
+	! grep -qF 'proxy_cache my_cache' <<<"$block"
+	grep -qF 'include /etc/nginx/exist-allowlist*.conf;' <<<"$block"
+	grep -qF 'if ($block_tokenless_status) { return 403; }' <<<"$block"
+	run grep -F 'include /etc/nginx/exist-realip*.conf;' "$CONF"
+	[ "$status" -eq 0 ]
+}
+
+@test "exist allowlist entrypoint defaults to allow all when EXIST_ALLOW_CIDRS is unset" {
+	ROOT="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
+	SCRIPT="$ROOT/docker/nginx-entrypoint/15-exist-allowlist.sh"
+	[ -x "$SCRIPT" ]
+	run docker run --rm \
+		--add-host betmas:127.0.0.1 \
+		-v "$CONF:/etc/nginx/nginx.conf:ro" \
+		-v "$SCRIPT:/docker-entrypoint.d/15-exist-allowlist.sh:ro" \
+		"$IMAGE" sh -c '/docker-entrypoint.d/15-exist-allowlist.sh && cat /etc/nginx/exist-allowlist.conf && nginx -t'
+	[ "$status" -eq 0 ]
+	grep -qF 'allow all;' <<<"$output"
+	! grep -qF 'deny all;' <<<"$output"
+}
+
+@test "exist allowlist entrypoint restricts /exist/ by CIDR and real_ip when configured" {
+	ROOT="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
+	SCRIPT="$ROOT/docker/nginx-entrypoint/15-exist-allowlist.sh"
+	[ -x "$SCRIPT" ]
+	run docker run --rm \
+		--add-host betmas:127.0.0.1 \
+		-e EXIST_ALLOW_CIDRS='127.0.0.1, ::1, 134.100.0.0/16' \
+		-e EXIST_REAL_IP_FROM='127.0.0.1, 172.16.0.0/12' \
+		-v "$CONF:/etc/nginx/nginx.conf:ro" \
+		-v "$SCRIPT:/docker-entrypoint.d/15-exist-allowlist.sh:ro" \
+		"$IMAGE" sh -c '/docker-entrypoint.d/15-exist-allowlist.sh && cat /etc/nginx/exist-allowlist.conf && cat /etc/nginx/exist-realip.conf && nginx -t'
+	[ "$status" -eq 0 ]
+	grep -qF 'allow 127.0.0.1;' <<<"$output"
+	grep -qF 'allow ::1;' <<<"$output"
+	grep -qF 'allow 134.100.0.0/16;' <<<"$output"
+	grep -qF 'deny all;' <<<"$output"
+	grep -qF 'set_real_ip_from 172.16.0.0/12;' <<<"$output"
+	grep -qF 'real_ip_header X-Forwarded-For;' <<<"$output"
+}
+
+@test "exist allowlist entrypoint rejects malformed CIDR values" {
+	ROOT="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
+	SCRIPT="$ROOT/docker/nginx-entrypoint/15-exist-allowlist.sh"
+	[ -x "$SCRIPT" ]
+	run docker run --rm \
+		-e EXIST_ALLOW_CIDRS='127.0.0.1; allow all' \
+		-v "$SCRIPT:/docker-entrypoint.d/15-exist-allowlist.sh:ro" \
+		"$IMAGE" /docker-entrypoint.d/15-exist-allowlist.sh
+	[ "$status" -ne 0 ]
+}
+
+@test "live nginx enforces /exist/ allowlist, blocks REST, and gates /exist/status on token" {
+	ROOT="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
+	SCRIPT="$ROOT/docker/nginx-entrypoint/15-exist-allowlist.sh"
+	[ -x "$SCRIPT" ]
+	# Start nginx inside a one-shot container with no betmas upstream:
+	# - Denied requests return 403 immediately at nginx.
+	# - Allowed /exist/apps/ and tokenized Monex /exist/status requests pass
+	#   nginx ACL and hit missing betmas -> 502 (not 403).
+	run docker run --rm \
+		--add-host betmas:127.0.0.1 \
+		-e EXIST_ALLOW_CIDRS='134.100.0.0/16' \
+		-e EXIST_REAL_IP_FROM='127.0.0.1' \
+		-v "$CONF:/etc/nginx/nginx.conf:ro" \
+		-v "$ROOT/docker/html:/etc/nginx/html:ro" \
+		-v "$SCRIPT:/docker-entrypoint.d/15-exist-allowlist.sh:ro" \
+		"$IMAGE" sh -c '
+			/docker-entrypoint.d/15-exist-allowlist.sh
+			nginx 2>/dev/null
+			sleep 0.3
+			req() {
+				curl -s -o /dev/null -w "%{http_code}" -H "X-Forwarded-For: $2" "http://127.0.0.1$1"
+			}
+			echo "DENIED_EXIST=$(req /exist/apps/dashboard/ 203.0.113.9)"
+			echo "ALLOWED_EXIST=$(req /exist/apps/dashboard/ 134.100.1.5)"
+			echo "ALLOWED_REST=$(req /exist/rest/db 134.100.1.5)"
+			echo "ALLOWED_STATUS_NO_TOKEN=$(req "/exist/status?c=instances" 134.100.1.5)"
+			echo "ALLOWED_STATUS_WITH_TOKEN=$(req "/exist/status?c=instances&token=monex-test" 134.100.1.5)"
+			echo "DENIED_STATUS_WITH_TOKEN=$(req "/exist/status?c=instances&token=monex-test" 203.0.113.9)"
+		'
+	[ "$status" -eq 0 ]
+	grep -qF 'DENIED_EXIST=403' <<<"$output"
+	grep -qF 'ALLOWED_EXIST=502' <<<"$output"
+	grep -qF 'ALLOWED_REST=403' <<<"$output"
+	grep -qF 'ALLOWED_STATUS_NO_TOKEN=403' <<<"$output"
+	grep -qF 'ALLOWED_STATUS_WITH_TOKEN=502' <<<"$output"
+	grep -qF 'DENIED_STATUS_WITH_TOKEN=403' <<<"$output"
+}
+
+@test "docker-compose.yml wires exist allowlist entrypoint and env vars" {
+	ROOT="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
+	grep -F '15-exist-allowlist.sh:/docker-entrypoint.d/15-exist-allowlist.sh:ro' "$ROOT/docker-compose.yml"
+	grep -F 'EXIST_ALLOW_CIDRS' "$ROOT/docker-compose.yml"
+	grep -F 'EXIST_REAL_IP_FROM' "$ROOT/docker-compose.yml"
 }
