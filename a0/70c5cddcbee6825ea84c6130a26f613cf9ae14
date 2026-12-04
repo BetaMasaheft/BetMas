@@ -12,6 +12,7 @@ docker/app.Dockerfile
 test/app-image-expand.bats
   s_6e00cd0a4b2b67::t_319cd8f96b95e3 11-13,16-17
   s_6e00cd0a4b2b67::t_525b3c71ffc6e0 49,68-91
+  s_6e00cd0a4b2b67::t_16e57535afad5e 57-59,67
 docker-compose.dev.yml
   s_6e00cd0a4b2b67::t_84722d16a32920 1,9
 test/nginx-config.bats
