@@ -131,11 +131,8 @@
                 <item corresp="EMML34">EMIP01313</item>
                 <item corresp="EMML15">EMIP01316</item>
                 <item corresp="EMML88">EMIP01318</item>
-                <item corresp="EMIP00406">EMIP01851</item>
-                <item corresp="EMML6459">EMIP01859</item>
-                <item corresp="EMML6459">EMIP01859</item>
-                <item corresp="EMIP00473">EMIP01915</item>
-                <item corresp="EMML6533">EMIP02099</item>
+                <item corresp="EMIP00406">EMIP01851</item>                
+                <item corresp="EMIP00473">EMIP01915</item>                
                 <item corresp="EMML682">EMIP02746</item>
                 <item corresp="EMML680">EMIP02747</item>
                 <item corresp="EMML743">EMIP02748</item>
@@ -424,6 +421,8 @@
                 <item corresp="BDLbruce91">EMIP03189</item>
                 <item corresp="BDLbruce92">EMIP03190</item>
                 <item corresp="BDLbruce93">EMIP03191</item>
+                <item corresp="EMIP01859">EMML6459</item>
+                <item corresp="EMIP02099">EMML6533</item>
                 <item>ESamm005006</item>
                 <item corresp="ESmy026">ESmy26a</item>
                 <item corresp="ESmy027">ESmy26b</item>
@@ -480,7 +479,7 @@
                 <item corresp="LIT6390HymnVictor">LIT0377Malke</item>
                 <item>LIT1018DossierAntony</item>
                 <item corresp="LIT1347Epipha">LIT1045Akkwat</item>
-                <item corresp="LIT4723TarikaWaldaAmcorresp">LIT1076alMagm</item>
+                <item corresp="LIT4723TarikaWaldaAmid">LIT1076alMagm</item>
                 <item>LIT1122Apocal</item>
                 <item corresp="LIT1124Apocal">LIT1123Apocal</item>
                 <item corresp="LIT1125Apocal">LIT1126Apocal</item>
@@ -636,7 +635,7 @@
                 <item corresp="LIT3659Miracle">LIT5044MiracleJerusalemHolyPlaces</item>
                 <item corresp="LIT3910Miracle">LIT5047MiracleSheperd</item>
                 <item corresp="LIT3885Miracle">LIT5055MiracleBookHours</item>
-                <item corresp="LIT3883Miracle">LIT5056MiraclePrinceRejectedBrcorrespe</item>
+                <item corresp="LIT3883Miracle">LIT5056MiraclePrinceRejectedBride</item>
                 <item corresp="LIT3884Miracle">LIT5057MiracleNoblemanImpoverished</item>
                 <item corresp="LIT2082Otawar">LIT5067Hymn</item>
                 <item>LIT5087Sunday</item>
@@ -684,9 +683,7 @@
                 <item corresp="LIT6056MEMiracle">LIT6353MEMiracle</item>
                 <item corresp="LIT3097RepCh377">LIT6387MalkeaLibanos</item>
                 <item corresp="LIT2981RepCh262">LIT6434Hymn</item>
-                <item corresp="LIT4867Theodore">LIT6463Letter</item>
-                <item source="/db/apps/expanded/works/6001-7000/LIT6475PPNadara.xml"
-                    change="2025-11-06+01:00">LIT6475PPNadara</item>
+                <item corresp="LIT4867Theodore">LIT6463Letter</item>                
                 <item source="/db/apps/expanded/works/6001-7000/LIT6475PPNadara.xml"
                     change="2025-11-06+01:00">LIT6475PPNadara</item>
                 <item corresp="LIT6472MalkeaMamas">LIT6480MalkeaMamas</item>
@@ -702,15 +699,13 @@
                     change="2025-12-18+01:00">LIT6614FourCreat</item>
                 <item source="/db/apps/expanded/works/6001-7000/LIT6632SalGabBetka.xml"
                     change="2026-05-05+02:00">LIT6632SalGabBetka</item>
-                <item corresp="LIT6741Rakb">LIT6690TewMcorrespp</item>
+                <item corresp="LIT6741Rakb">LIT6690TewMidp</item>
                 <item corresp="LIT6745Dersan">LIT6699SixthSaturday</item>
                 <item corresp="LIT6687EphrThurs">LIT6744EphrMaun</item>
                 <item corresp="LIT1281Dersan">LIT6820HomAbrSarah</item>
                 <item corresp="LIT4117Interpretation">LIT6824CommentariesOldTest</item>
                 <item source="/db/apps/expanded/works/7001-8000/LIT7009Amlakena.xml"
-                    change="2026-08-24+02:00">LIT7009Amlakena</item>
-                <item source="/db/apps/expanded/works/7001-8000/LIT7009Amlakena.xml"
-                    change="2026-08-24+02:00">LIT7009Amlakena</item>
+                    change="2026-08-24+02:00">LIT7009Amlakena</item>                
                 <item source="/db/apps/expanded/works/new/LIT7729HomilyLabourer.xml"
                     change="2025-10-29T11-18-17.705+01-00">LIT7729HomilyLabourer</item>
                 <item source="/db/apps/expanded/works/new/LIT7738MGAwer.xml"
@@ -784,7 +779,7 @@
                     change="2021-08-25T11-11-01.444+02-00">Neukirchen006</item>
                 <item>PresentationAtTheTemple</item>
                 <item corresp="PRS11879Zamalakot">PRS10568Zamalak</item>
-                <item>PRS10776Kcorrespan</item>
+                <item>PRS10776Kidan</item>
                 <item corresp="PRS13100Marqos">PRS11150Marqos</item>
                 <item>PRS11433Anonym</item>
                 <item>PRS1162Abdalma</item>
@@ -832,8 +827,8 @@
                     change="2026-01-05+01:00">PRS15182GabraIyesus</item>
                 <item source="/db/apps/expanded/persons/new/PRS15183WaldaAbiyGabaz.xml"
                     change="2026-01-06+01:00">PRS15183WaldaAbiyGabaz</item>
-                <item source="/db/apps/expanded/persons/new/PRS15184KcorrespanaQal.xml"
-                    change="2026-01-05+01:00">PRS15184KcorrespanaQal</item>
+                <item source="/db/apps/expanded/persons/new/PRS15184KidanaQal.xml"
+                    change="2026-01-05+01:00">PRS15184KidanaQal</item>
                 <item source="/db/apps/expanded/persons/new/PRS15185SabhatLaAb.xml"
                     change="2026-01-05+01:00">PRS15185SabhatLaAb</item>
                 <item source="/db/apps/expanded/persons/new/PRS15186NassaraAb.xml"
@@ -885,8 +880,7 @@
                 <item>PRS9271TasfaGa</item>
                 <item corresp="PRS10103Webit">PRS9824Walatta</item>
                 <item>PRS9913Waldaha</item>
-                <item corresp="EMDA167">QM022</item>
-                <item corresp="EMDA167">QM022</item>
+                <item corresp="EMDA167">QM022</item>                
                 <item>SealofSolomon</item>
                 <item corresp="textileInlay">textile</item>
                 <item corresp="TFR001">TF001</item>
