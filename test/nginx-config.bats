@@ -80,14 +80,17 @@ IMAGE=nginx:1.27-alpine
 	[ "$status" -eq 0 ]
 }
 
-@test "docker/nginx.conf hardens /exist/ backend (blocks REST/status, disables cache)" {
-	run grep -F 'location ~* ^/exist/(rest|servlet|status)(/|$)' "$CONF"
+@test "docker/nginx.conf hardens /exist/ backend (blocks REST, gates status on token, disables cache)" {
+	run grep -F 'location ~* ^/exist/(rest|servlet)(/|$)' "$CONF"
+	[ "$status" -eq 0 ]
+	run grep -F 'block_tokenless_status' "$CONF"
 	[ "$status" -eq 0 ]
 	# Extract the `location /exist/ { ... }` block and ensure caching is off.
 	block=$(awk '/^[[:space:]]*location \/exist\/ \{/{f=1} f{print} f && /^[[:space:]]*\}/{exit}' "$CONF")
-	[[ "$block" == *"proxy_cache off;"* ]]
-	[[ "$block" != *"proxy_cache my_cache"* ]]
-	[[ "$block" == *"include /etc/nginx/exist-allowlist*.conf;"* ]]
+	grep -qF 'proxy_cache off;' <<<"$block"
+	! grep -qF 'proxy_cache my_cache' <<<"$block"
+	grep -qF 'include /etc/nginx/exist-allowlist*.conf;' <<<"$block"
+	grep -qF 'if ($block_tokenless_status) { return 403; }' <<<"$block"
 	run grep -F 'include /etc/nginx/exist-realip*.conf;' "$CONF"
 	[ "$status" -eq 0 ]
 }
@@ -102,8 +105,8 @@ IMAGE=nginx:1.27-alpine
 		-v "$SCRIPT:/docker-entrypoint.d/15-exist-allowlist.sh:ro" \
 		"$IMAGE" sh -c '/docker-entrypoint.d/15-exist-allowlist.sh && cat /etc/nginx/exist-allowlist.conf && nginx -t'
 	[ "$status" -eq 0 ]
-	[[ "$output" == *"allow all;"* ]]
-	[[ "$output" != *"deny all;"* ]]
+	grep -qF 'allow all;' <<<"$output"
+	! grep -qF 'deny all;' <<<"$output"
 }
 
 @test "exist allowlist entrypoint restricts /exist/ by CIDR and real_ip when configured" {
@@ -118,12 +121,12 @@ IMAGE=nginx:1.27-alpine
 		-v "$SCRIPT:/docker-entrypoint.d/15-exist-allowlist.sh:ro" \
 		"$IMAGE" sh -c '/docker-entrypoint.d/15-exist-allowlist.sh && cat /etc/nginx/exist-allowlist.conf && cat /etc/nginx/exist-realip.conf && nginx -t'
 	[ "$status" -eq 0 ]
-	[[ "$output" == *"allow 127.0.0.1;"* ]]
-	[[ "$output" == *"allow ::1;"* ]]
-	[[ "$output" == *"allow 134.100.0.0/16;"* ]]
-	[[ "$output" == *"deny all;"* ]]
-	[[ "$output" == *"set_real_ip_from 172.16.0.0/12;"* ]]
-	[[ "$output" == *"real_ip_header X-Forwarded-For;"* ]]
+	grep -qF 'allow 127.0.0.1;' <<<"$output"
+	grep -qF 'allow ::1;' <<<"$output"
+	grep -qF 'allow 134.100.0.0/16;' <<<"$output"
+	grep -qF 'deny all;' <<<"$output"
+	grep -qF 'set_real_ip_from 172.16.0.0/12;' <<<"$output"
+	grep -qF 'real_ip_header X-Forwarded-For;' <<<"$output"
 }
 
 @test "exist allowlist entrypoint rejects malformed CIDR values" {
@@ -137,13 +140,14 @@ IMAGE=nginx:1.27-alpine
 	[ "$status" -ne 0 ]
 }
 
-@test "live nginx enforces /exist/ allowlist and blocks /exist/rest even for allowed IPs" {
+@test "live nginx enforces /exist/ allowlist, blocks REST, and gates /exist/status on token" {
 	ROOT="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
 	SCRIPT="$ROOT/docker/nginx-entrypoint/15-exist-allowlist.sh"
 	[ -x "$SCRIPT" ]
 	# Start nginx inside a one-shot container with no betmas upstream:
 	# - Denied requests return 403 immediately at nginx.
-	# - Allowed /exist/apps/ requests pass nginx ACL and hit missing betmas -> 502 (not 403).
+	# - Allowed /exist/apps/ and tokenized Monex /exist/status requests pass
+	#   nginx ACL and hit missing betmas -> 502 (not 403).
 	run docker run --rm \
 		--add-host betmas:127.0.0.1 \
 		-e EXIST_ALLOW_CIDRS='134.100.0.0/16' \
@@ -161,13 +165,17 @@ IMAGE=nginx:1.27-alpine
 			echo "DENIED_EXIST=$(req /exist/apps/dashboard/ 203.0.113.9)"
 			echo "ALLOWED_EXIST=$(req /exist/apps/dashboard/ 134.100.1.5)"
 			echo "ALLOWED_REST=$(req /exist/rest/db 134.100.1.5)"
-			echo "ALLOWED_STATUS=$(req /exist/status 134.100.1.5)"
+			echo "ALLOWED_STATUS_NO_TOKEN=$(req "/exist/status?c=instances" 134.100.1.5)"
+			echo "ALLOWED_STATUS_WITH_TOKEN=$(req "/exist/status?c=instances&token=monex-test" 134.100.1.5)"
+			echo "DENIED_STATUS_WITH_TOKEN=$(req "/exist/status?c=instances&token=monex-test" 203.0.113.9)"
 		'
 	[ "$status" -eq 0 ]
-	[[ "$output" == *"DENIED_EXIST=403"* ]]
-	[[ "$output" == *"ALLOWED_EXIST=502"* ]]
-	[[ "$output" == *"ALLOWED_REST=403"* ]]
-	[[ "$output" == *"ALLOWED_STATUS=403"* ]]
+	grep -qF 'DENIED_EXIST=403' <<<"$output"
+	grep -qF 'ALLOWED_EXIST=502' <<<"$output"
+	grep -qF 'ALLOWED_REST=403' <<<"$output"
+	grep -qF 'ALLOWED_STATUS_NO_TOKEN=403' <<<"$output"
+	grep -qF 'ALLOWED_STATUS_WITH_TOKEN=502' <<<"$output"
+	grep -qF 'DENIED_STATUS_WITH_TOKEN=403' <<<"$output"
 }
 
 @test "docker-compose.yml wires exist allowlist entrypoint and env vars" {
