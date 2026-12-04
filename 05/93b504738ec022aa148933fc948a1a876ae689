@@ -1,0 +1,31 @@
+test/nginx-config.bats
+  s_6e00cd0a4b2b67::t_a5b1ebd0864c4d 87,90-151,153-155,157-158,160-166,171-177
+  s_6e00cd0a4b2b67::t_2382c3d0dcdf05 82-86,88-89,178
+  s_6e00cd0a4b2b67::t_aaaa67f4214f3e 152,156,159,167-170
+docker/nginx-entrypoint/15-exist-allowlist.sh
+  s_6e00cd0a4b2b67::t_eca1e5746cf1bc 1-6,10,14-76
+docker/nginx.conf
+  s_6e00cd0a4b2b67::t_69137744a06e75 482
+  s_6e00cd0a4b2b67::t_a189370d95ab80 467-477,484
+  s_6e00cd0a4b2b67::t_59b75b31b8be6d 225-228
+docker-compose.yml
+  s_6e00cd0a4b2b67::t_07543f869c16b4 64-65,69,73,79
+.github/workflows/nginx-config.yml
+  s_6e00cd0a4b2b67::t_fac14c39c28130 11,19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0593b504738ec022aa148933fc948a1a876ae689",
+  "prompts": {},
+  "sessions": {
+    "s_6e00cd0a4b2b67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aaeb4bb-5642-4a88-bc1e-9fdabebc523f",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
