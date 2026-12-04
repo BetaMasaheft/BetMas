@@ -45,3 +45,24 @@ query() {
 	run query 'doc-available("/db/system/config/db/apps/catalogs/collection.xconf")'
 	[ "$output" = "true" ]
 }
+
+@test "eXist conf.xml configures watchdog query-timeout to 125000 ms (BetMas#271)" {
+	run query 'string(parse-xml(file:read("/exist/etc/conf.xml"))//watchdog/@query-timeout)'
+	[ "$status" -eq 0 ]
+	[ "$output" = "125000" ]
+}
+
+@test "XQueryWatchDog terminates a query exceeding exist:timeout (BetMas#271)" {
+	body=$(curl -sS -u admin: -w "\n%{http_code}" --max-time 10 --get "$EXIST_REST" \
+		--data-urlencode '_query=declare option exist:timeout "1000"; for $i in 1 to 100 return util:wait(100)' \
+		--data-urlencode '_wrap=no')
+	code=$(printf '%s\n' "$body" | tail -n 1)
+	[ "$code" -eq 400 ]
+	printf '%s\n' "$body" | grep -qE 'exceeded the predefined timeout|EXXQDY0002|watchdog'
+}
+
+@test "positive exist:timeout option allows a query to complete (BetMas#271)" {
+	run query 'declare option exist:timeout "5000"; let $_ := util:wait(1200) return "ok"'
+	[ "$status" -eq 0 ]
+	[ "$output" = "ok" ]
+}

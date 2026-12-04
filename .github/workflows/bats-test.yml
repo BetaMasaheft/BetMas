@@ -31,6 +31,7 @@ on:
       - "test/app-image-expand.bats"
       - "test/restore-users-from-volume.bats"
       - "test/seed-users.bats"
+      - "test/watchdog-config.bats"
       - "package.json"
       - ".github/workflows/bats-test.yml"
   pull_request:
@@ -46,6 +47,7 @@ on:
       - "test/app-image-expand.bats"
       - "test/restore-users-from-volume.bats"
       - "test/seed-users.bats"
+      - "test/watchdog-config.bats"
       - "package.json"
       - ".github/workflows/bats-test.yml"
 
@@ -129,6 +131,7 @@ jobs:
       - name: Run bats tests
         run: |
           # Read-only image contracts first; restore-users mutates the container.
+          npm run test:watchdog-config
           npm run test:app-image
           npm run test:seed-users
           npm run test:restore-users

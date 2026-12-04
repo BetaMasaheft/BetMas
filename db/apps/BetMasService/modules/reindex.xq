@@ -1,5 +1,7 @@
 xquery version "1.0";
 
+(: Override global watchdog query-timeout (BetMas#271); positive ms only. :)
+declare option exist:timeout "1800000";
 declare option exist:serialize "method=xhtml media-type=text/html indent=yes";
 
 let $col := '/db/apps/BetMasWeb/'

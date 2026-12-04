@@ -13,7 +13,8 @@
     "format:write": "prettier --write 'db/**/*.{xq,xql,xqm,xquery,js}'",
     "test:restore-users": "bats --tap test/restore-users-from-volume.bats",
     "test:seed-users": "bats --tap test/seed-users.bats",
-    "test:app-image": "bats --tap test/app-image-expand.bats"
+    "test:app-image": "bats --tap test/app-image-expand.bats",
+    "test:watchdog-config": "bats --tap test/watchdog-config.bats"
   }
 }
 
