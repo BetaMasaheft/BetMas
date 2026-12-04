@@ -1,0 +1,23 @@
+docker/nginx-entrypoint/15-exist-allowlist.sh
+  s_6e00cd0a4b2b67::t_c35d55ccfa8a3c 7-9,11-13
+docker-compose.yml
+  s_6e00cd0a4b2b67::t_a5aed77d4c808c 66-68,70-72
+docker/nginx.conf
+  s_6e00cd0a4b2b67::t_da105d196858e2 488-490
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ba923b18268e2d40740dee6d9be8000f592f6c2c",
+  "prompts": {},
+  "sessions": {
+    "s_6e00cd0a4b2b67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aaeb4bb-5642-4a88-bc1e-9fdabebc523f",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
