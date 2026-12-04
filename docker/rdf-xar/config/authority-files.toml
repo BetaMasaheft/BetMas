@@ -1,0 +1,7 @@
+mapping_file_path = "/public/rdf-xar/mapping/authority-files.ttl"
+output_file_path = "/public/turtle/authority-files/"
+
+[sources]
+"input.xml" = "/public/expanded-data/authority-files/**/*.xml"
+
+# ./modules/tei-to-rdf-void/tei-to-rdf-void.sh
