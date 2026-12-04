@@ -1,0 +1,60 @@
+test/app-image-expand.bats
+  s_6e00cd0a4b2b67::t_06f90fb94cf12b 57,61,65
+  s_6e00cd0a4b2b67::t_792832cb313998 48-56,58-60,62-64,66-68
+docker/app.Dockerfile
+  s_6e00cd0a4b2b67::t_ba6daec8cb8d06 105-108
+db/apps/BetMasService/modules/permissions.xql
+  s_6e00cd0a4b2b67::t_ab0cbcb7ceb5b0 3-4,7-8
+  s_6e00cd0a4b2b67::t_1561ca33bf2caa 9
+docker/conf.xml
+  s_6e00cd0a4b2b67::t_254f3f14c0cf44 421-425
+  s_6e00cd0a4b2b67::t_61350e5a804fb5 11-17
+db/apps/BetMasService/modules/makeFormattedBiblio.xql
+  s_6e00cd0a4b2b67::t_42d4923f2be7b8 3-4,7-8
+  s_6e00cd0a4b2b67::t_e3ec321ffb11bc 9
+db/apps/BetMasService/modules/clavis-list-file.xql
+  s_6e00cd0a4b2b67::t_4705adfdd6beb3 2,4-5
+test/watchdog-config.bats
+  s_6e00cd0a4b2b67::t_e3542cca0a4130 1-68
+db/apps/BetMasService/modules/chmod.xql
+  s_6e00cd0a4b2b67::t_d4059442af7456 2-5
+db/apps/BetMasService/modules/makeExpand.xql
+  s_6e00cd0a4b2b67::t_564beda55b7f02 2,8-9
+  s_6e00cd0a4b2b67::t_7e14826c5acc39 10
+db/apps/BetMasService/modules/makeRDFsubcollection.xql
+  s_6e00cd0a4b2b67::t_08046a9c57bd05 2,9-10
+db/apps/parser/reindex.xq
+  s_6e00cd0a4b2b67::t_cc8d2840e14bf3 4-5
+db/apps/BetMasService/modules/makeRDFBMD.xql
+  s_6e00cd0a4b2b67::t_1588f70ba6ed4a 2,9-10
+db/apps/BetMasService/modules/makeRDF.xql
+  s_6e00cd0a4b2b67::t_56e5aa3bce75a5 2,9-10
+package.json
+  s_6e00cd0a4b2b67::t_09a86880d5be54 16-17
+db/apps/BetMasService/modules/reindex.xq
+  s_6e00cd0a4b2b67::t_3b5df7e2e3559a 3-4
+.github/workflows/bats-test.yml
+  s_6e00cd0a4b2b67::t_6dcc91c8a82306 134
+  s_6e00cd0a4b2b67::t_15b0df66745da4 34,50
+scripts/catalogs/generate_artifacts.xq
+  s_6e00cd0a4b2b67::t_7025f8a0f1ae43 19,24-26
+  s_6e00cd0a4b2b67::t_a072f708f1341c 27
+db/apps/BetMasService/modules/textpartstitles.xql
+  s_6e00cd0a4b2b67::t_ec9a5e2ec388cc 2,5-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e47e40c97d371ad515d5132f90f020871eccf13b",
+  "prompts": {},
+  "sessions": {
+    "s_6e00cd0a4b2b67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aaeb4bb-5642-4a88-bc1e-9fdabebc523f",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
