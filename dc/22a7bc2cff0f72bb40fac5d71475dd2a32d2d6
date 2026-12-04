@@ -1,0 +1,26 @@
+test/nginx-config.bats
+  s_6e00cd0a4b2b67::t_37d7e3e4dd1033 90-93,108-109,124-129,143,149-150,173-178
+  s_6e00cd0a4b2b67::t_a7f1f11c464ec2 168-170
+  s_6e00cd0a4b2b67::t_4a4fcc0721b392 83-86
+docker/nginx.conf
+  s_6e00cd0a4b2b67::t_145faea5ba8838 475-480,492
+  s_6e00cd0a4b2b67::t_42219edca8351f 193
+  s_6e00cd0a4b2b67::t_9d0953a0bce0d8 188-192,194-195
+  s_6e00cd0a4b2b67::t_48f119ee2eea8b 493
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dc22a7bc2cff0f72bb40fac5d71475dd2a32d2d6",
+  "prompts": {},
+  "sessions": {
+    "s_6e00cd0a4b2b67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aaeb4bb-5642-4a88-bc1e-9fdabebc523f",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
