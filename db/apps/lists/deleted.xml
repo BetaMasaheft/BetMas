@@ -14,7 +14,7 @@
     </teiHeader>
     <text>
         <body>
-            <list>                
+            <list>
                 <item>LIT0000test</item>
                 <item>ANLmisc125</item>
                 <item corresp="AT1149CaliphAtrib">AT1147CaliphAtrib</item>
@@ -131,8 +131,8 @@
                 <item corresp="EMML34">EMIP01313</item>
                 <item corresp="EMML15">EMIP01316</item>
                 <item corresp="EMML88">EMIP01318</item>
-                <item corresp="EMIP00406">EMIP01851</item>                
-                <item corresp="EMIP00473">EMIP01915</item>                
+                <item corresp="EMIP00406">EMIP01851</item>
+                <item corresp="EMIP00473">EMIP01915</item>
                 <item corresp="EMML682">EMIP02746</item>
                 <item corresp="EMML680">EMIP02747</item>
                 <item corresp="EMML743">EMIP02748</item>
@@ -147,8 +147,8 @@
                 <item corresp="EMML674">EMIP02757</item>
                 <item corresp="EMML686">EMIP02758</item>
                 <item corresp="EMML685">EMIP02759</item>
-                <item corresp="EMML689">EMIP02760</item>
-                <item corresp="EMML675">EMIP02761</item>
+                <item corresp="EMML675">EMIP02760</item>
+                <item corresp="EMML689">EMIP02761</item>
                 <item corresp="EMML692">EMIP02762</item>
                 <item corresp="EMML687">EMIP02763</item>
                 <item corresp="EMML648">EMIP02764</item>
@@ -683,7 +683,7 @@
                 <item corresp="LIT6056MEMiracle">LIT6353MEMiracle</item>
                 <item corresp="LIT3097RepCh377">LIT6387MalkeaLibanos</item>
                 <item corresp="LIT2981RepCh262">LIT6434Hymn</item>
-                <item corresp="LIT4867Theodore">LIT6463Letter</item>                
+                <item corresp="LIT4867Theodore">LIT6463Letter</item>
                 <item source="/db/apps/expanded/works/6001-7000/LIT6475PPNadara.xml"
                     change="2025-11-06+01:00">LIT6475PPNadara</item>
                 <item corresp="LIT6472MalkeaMamas">LIT6480MalkeaMamas</item>
@@ -705,7 +705,7 @@
                 <item corresp="LIT1281Dersan">LIT6820HomAbrSarah</item>
                 <item corresp="LIT4117Interpretation">LIT6824CommentariesOldTest</item>
                 <item source="/db/apps/expanded/works/7001-8000/LIT7009Amlakena.xml"
-                    change="2026-08-24+02:00">LIT7009Amlakena</item>                
+                    change="2026-08-24+02:00">LIT7009Amlakena</item>
                 <item source="/db/apps/expanded/works/new/LIT7729HomilyLabourer.xml"
                     change="2025-10-29T11-18-17.705+01-00">LIT7729HomilyLabourer</item>
                 <item source="/db/apps/expanded/works/new/LIT7738MGAwer.xml"
@@ -880,7 +880,7 @@
                 <item>PRS9271TasfaGa</item>
                 <item corresp="PRS10103Webit">PRS9824Walatta</item>
                 <item>PRS9913Waldaha</item>
-                <item corresp="EMDA167">QM022</item>                
+                <item corresp="EMDA167">QM022</item>
                 <item>SealofSolomon</item>
                 <item corresp="textileInlay">textile</item>
                 <item corresp="TFR001">TF001</item>
@@ -962,6 +962,14 @@
                 <item>AT1115MMFrenchman</item>
                 <item>AT1116MMJerusalem</item>
                 <item>AT1117MMZakaryas</item>-->
+                <item source="/db/apps/expanded/works/5001-6000/LIT5772CommemorationVictor.xml"
+                    change="2026-12-06+01:00">LIT5772CommemorationVictor</item>
+                <item source="/db/apps/expanded/works/5001-6000/LIT5773Synaxarion2Maskaram.xml"
+                    change="2026-12-06+01:00">LIT5773Synaxarion2Maskaram</item>
+                <item source="/db/apps/expanded/works/5001-6000/LIT5772CommemorationVictor.xml"
+                    change="2026-12-06+01:00">LIT5772CommemorationVictor</item>
+                <item source="/db/apps/expanded/works/5001-6000/LIT5773Synaxarion2Maskaram.xml"
+                    change="2026-12-06+01:00">LIT5773Synaxarion2Maskaram</item>
             </list>
         </body>
     </text>
