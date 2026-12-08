@@ -47,10 +47,10 @@ query() {
 	[ "$output" = "true" ]
 }
 
-@test "eXist conf.xml configures watchdog query-timeout to 125000 ms (BetMas#271)" {
+@test "eXist conf.xml configures watchdog query-timeout to 300000 ms (BetMas#271)" {
 	run query 'string(parse-xml(file:read("/exist/etc/conf.xml"))//watchdog/@query-timeout)'
 	[ "$status" -eq 0 ]
-	[ "$output" = "125000" ]
+	[ "$output" = "300000" ]
 }
 
 @test "XQueryWatchDog terminates a query exceeding exist:timeout (BetMas#271)" {
