@@ -1,0 +1,23 @@
+docker/conf.xml
+  s_616bd5819e5b37::t_b1687dfe58f366 11,425
+test/app-image-expand.bats
+  s_616bd5819e5b37::t_8e4e9f221d0552 50,53
+test/watchdog-config.bats
+  s_616bd5819e5b37::t_1773ad4b56f2c2 5,32-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ac079f540d6f6cdeb72e1e0b2dfed85c3c45bc58",
+  "prompts": {},
+  "sessions": {
+    "s_616bd5819e5b37": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4f74c73f-16fb-4817-9e47-5039a26eef0b",
+        "model": "unknown"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
