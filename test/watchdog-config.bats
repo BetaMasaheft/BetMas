@@ -2,7 +2,7 @@
 
 # Static configuration contracts for the eXist XQuery watchdog (BetMas#271):
 #   1. docker/conf.xml enables a finite positive query-timeout aligned above
-#      nginx's max public proxy_read_timeout (300s -> 300000ms).
+#      nginx's max public proxy_read_timeout (120s -> 125000ms).
 #   2. docker/app.Dockerfile copies docker/conf.xml into /exist/etc/conf.xml
 #      before running generate_artifacts.xq so app-image builds pick up conf.xml
 #      updates immediately and exercise the script's exist:timeout override.
@@ -29,8 +29,8 @@ BATCH_SCRIPTS=(
 	"db/apps/parser/reindex.xq"
 )
 
-@test "docker/conf.xml configures watchdog query-timeout to 300000 ms" {
-	run grep -E '<watchdog[^>]*query-timeout="300000"' "$REPO_ROOT/docker/conf.xml"
+@test "docker/conf.xml configures watchdog query-timeout to 125000 ms" {
+	run grep -E '<watchdog[^>]*query-timeout="125000"' "$REPO_ROOT/docker/conf.xml"
 	[ "$status" -eq 0 ]
 }
 
