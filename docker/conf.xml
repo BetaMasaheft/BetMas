@@ -8,7 +8,7 @@
       - db-connection/@cacheSize raised to 1024M
       - db-connection/pool/@max raised to 200
       - db-connection/query-pool/@timeout set to 120000 (120s)
-      - db-connection/watchdog/@query-timeout set to 300000 (300s, well above
+      - db-connection/watchdog/@query-timeout set to 125000 (125s, 5s above
         nginx's 120s max public proxy_read_timeout so proxy_cache_use_stale
         timeout fires before eXist returns HTTP 400, while abandoned queries
         are still reaped; long-running batch scripts opt in via positive
@@ -422,7 +422,7 @@
              so proxy_cache_use_stale serves stale cache on stalls while abandoned
              queries are reaped shortly after. Batch scripts opt in with positive
              `declare option exist:timeout "<ms>";` (never "-1"). -->
-        <watchdog output-size-limit="5000000" query-timeout="300000"/>
+        <watchdog output-size-limit="5000000" query-timeout="125000"/>
 
     </db-connection>
 
