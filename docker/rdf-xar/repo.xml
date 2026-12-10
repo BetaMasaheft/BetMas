@@ -3,5 +3,5 @@
     <author>BetaMasaheft</author>
     <website>https://betamasaheft.eu/</website>
     <type>application</type>
-    <target>BetMasData/rdf</target>
+    <target>rdf</target>
 </meta>
