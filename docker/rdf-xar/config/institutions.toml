@@ -1,0 +1,5 @@
+mapping_file_path = "/public/rdf-xar/mapping/institutions.ttl"
+output_file_path = "/public/turtle/institutions/"
+
+[sources]
+"input.xml" = "/public/expanded-data/institutions/**/*.xml"
