@@ -1,6 +1,11 @@
 xquery version "3.1";
 
+declare namespace exist = "http://exist.sourceforge.net/NS/exist";
+
 import module namespace gfb = "https://www.betamasaheft.uni-hamburg.de/BetMas/gfb" at "xmldb:exist:///db/apps/BetMasWeb/modules/generateFormattedBibliography.xqm";
+
+(: Override global watchdog query-timeout (BetMas#271); positive ms only. :)
+declare option exist:timeout "600000";
 
 let $collection := collection('/db/apps/BetMasData')
 return gfb:makeBib($collection)

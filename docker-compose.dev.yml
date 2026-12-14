@@ -1,4 +1,4 @@
-# Local / CI debug overlay: publish eXist on the host.
+# Local / CI debug overlay: publish eXist on host loopback only.
 # Core compose keeps nginx as the only public entry (prod-shaped).
 #
 #   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
@@ -6,4 +6,4 @@
 services:
   betmas:
     ports:
-      - "8082:8080"
+      - "127.0.0.1:8082:8080"

@@ -1,10 +1,13 @@
 xquery version "3.1";
+declare namespace exist = "http://exist.sourceforge.net/NS/exist";
 declare namespace t = "http://www.tei-c.org/ns/1.0";
 declare namespace xi = "http://www.w3.org/2001/XInclude";
 
 declare namespace rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#";
 (:imports the transformation to RDF and module to take that and push it to the Fuseki Triplestore:)
 import module namespace updatefuseki = 'https://www.betamasaheft.uni-hamburg.de/BetMas/updatefuseki' at "xmldb:exist:///db/apps/BetMasService/fuseki/updateFuseki.xqm";
+(: Override global watchdog query-timeout (BetMas#271); positive ms only. :)
+declare option exist:timeout "3600000";
 declare variable $local:data2rdf := 'xmldb:exist:///db/apps/BetMasService/rdfxslt/data2rdf.xsl';
 
 let $collection-uri := '/db/apps/expanded/manuscripts'

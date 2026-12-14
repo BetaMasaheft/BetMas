@@ -6,15 +6,24 @@ xquery version "3.1";
  : falls back to, so artifact == fallback output. Runs once, as admin, in the
  : embedded eXist started by docker/app.Dockerfile — never on the serving path.
  :
+ : labels.xml uses catalog:full-title (alias of catalog:record-label): structural
+ : selectors over expanded TEI, not title type=full. Manuscript labels need
+ : institutions list / BetMasData institutions in the bake image.
+ :
  : Also installs db/apps/catalogs/collection.xconf into
  : /db/system/config/db/apps/catalogs/ (copied to /tmp by app.Dockerfile) and
  : reindexes /db/apps/catalogs so @corresp range indexes apply without waiting
  : for a data-image catalogs.xar rebuild.
  :)
 
+declare namespace exist = "http://exist.sourceforge.net/NS/exist";
 declare namespace t = "http://www.tei-c.org/ns/1.0";
 
 import module namespace catalog = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/catalog" at "xmldb:exist:///db/apps/BetMasWeb/modules/catalog.xqm";
+
+(: Override global watchdog query-timeout (BetMas#271) for full-corpus artifact generation.
+   Must be positive ms: eXist's XQueryWatchDog.setTimeoutFromOption treats <= 0 as immediate expiry. :)
+declare option exist:timeout "1800000";
 
 declare variable $local:catalogs := "/db/apps/catalogs";
 declare variable $local:xconf-src := "/tmp/catalogs-collection.xconf";

@@ -8,6 +8,7 @@ on:
     branches: [master, main]
     paths:
       - docker/nginx.conf
+      - docker/nginx-entrypoint/**
       - docker-compose.yml
       - test/nginx-config.bats
       - .github/workflows/nginx-config.yml
@@ -15,6 +16,7 @@ on:
     branches: [master, main]
     paths:
       - docker/nginx.conf
+      - docker/nginx-entrypoint/**
       - docker-compose.yml
       - test/nginx-config.bats
       - .github/workflows/nginx-config.yml
