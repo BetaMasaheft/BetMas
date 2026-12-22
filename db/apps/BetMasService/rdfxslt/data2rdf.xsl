@@ -156,7 +156,7 @@
             </xsl:otherwise>
         </xsl:choose>
     </xsl:function>
-    <xsl:variable name="editors" select="doc('https://raw.githubusercontent.com/BetaMasaheft/BetMas/master/db/apps/lists/editors.xml')"/>
+    <xsl:variable name="editors" select="doc('/apps/lists/editors.xml')"/>
     <xsl:template match="t:TEI">
         <rdf:RDF>
             <xsl:variable name="mainID" select="@xml:id"/>
