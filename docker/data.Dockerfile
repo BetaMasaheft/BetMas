@@ -152,7 +152,7 @@ COPY --from=rdf-data-builder /public/${XAR_PACKAGE_NAME} /tmp/dependencies
 # anything that declares them. Data packages follow by name; app xars come in
 # the app image on top of an already-installed base.
 ARG CRYPTO_VERSION=6.0.1
-ARG MONEX_VERSION=4.2.4
+ARG MONEX_VERSION=4.2.5
 ARG ROASTER_VERSION=1.13.1
 ARG TUTTLE_VERSION=2.1.0
 ARG PUBLIC_REPO=https://exist-db.org/exist/apps/public-repo/public
